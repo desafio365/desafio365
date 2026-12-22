@@ -542,6 +542,38 @@ button {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Lembrete: botões compactos e alinhados, com contorno dourado. */
+#reminderDialog button, #reminderAlert button {
+  display:block; width:100%; box-sizing:border-box;
+  min-height:42px; height:auto; padding:8px 16px;
+  border:2px solid var(--gold); border-radius:14px;
+  font-family:'Baloo 2',sans-serif; font-size:16px; line-height:1.3;
+}
+#reminderDialog button + button, #reminderAlert button + button {margin-top:8px;}
+</style>
+<style>
+.reminder-icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}
+#reminderDialog h2,#reminderAlert h2{display:flex;align-items:center;justify-content:center;gap:8px}
+#reminderDialog input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;
+  width:19px;height:19px;vertical-align:-4px;
+  margin:0 7px 0 0;flex:0 0 19px;
+  border:2px solid #d69a45;border-radius:5px;
+  background:#fffaf0;cursor:pointer;position:relative;
+}
+#reminderDialog input[type="checkbox"]:checked{background:#315e52;border-color:#d69a45}
+#reminderDialog input[type="checkbox"]:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid #fffaf0;border-width:0 2px 2px 0;transform:rotate(45deg)
+}
+#reminderDialog input[type="checkbox"]:focus-visible{outline:3px solid #d69a45;outline-offset:3px}
+#reminderDialog input[type="time"]{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:700;line-height:1.1;color:#24483f;border:2px solid #d69a45;border-radius:10px;background:#fffaf0;padding:5px 9px;height:40px;box-sizing:border-box}
+#reminderDialog input[type="time"]::-webkit-calendar-picker-indicator{display:none;-webkit-appearance:none}
+</style>
+<style>
+.rank-levels{border:0;padding:0;margin:12px 0;min-width:0}.rank-levels legend{font-weight:700;color:#24483f;margin-bottom:8px}.rank-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rank-options button{font:inherit;font-weight:700;color:#24483f;background:#f5f2e9;border:2px solid #d69a45;border-radius:12px;padding:7px 3px;cursor:pointer;min-width:0;line-height:1.2}.rank-options button .rank-olly{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 3px}.rank-options button[aria-pressed=true]{background:#24483f;color:#fff;box-shadow:inset 0 0 0 1px #f1c66e}.rank-options button:focus-visible{outline:3px solid #d69a45;outline-offset:2px}
+</style>
 </head>
 <body>
 <main class="app">
@@ -570,6 +602,8 @@ button {
     <div class="actions">
       <button class="primary" onclick="openDifficulty()">Começar desafio</button>
       <button class="secondary" onclick="openProfile()">Personalizar perfil</button>
+      <button class="secondary" onclick="openRanking()"><svg class="d365-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6H4v5c0 5 3 7 8 7M23 6h5v5c0 5-3 7-8 7" fill="none" stroke="#d69a45" stroke-width="3" stroke-linecap="round"/><path d="M9 4h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#eab451"/><path d="M16 20v5m-6 3h12" stroke="#b77b2b" stroke-width="3" stroke-linecap="round"/><path d="m16 7 1.4 2.8 3.1.5-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.5z" fill="#fff4d5"/></svg> Ranking diário</button>
+      <button class="secondary" type="button" onclick="openReminder()"><svg class="reminder-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8e8bd" stroke="#d69a45" stroke-width="1.5"/><path d="M11 26c3-3 3-6 3-10a6 6 0 0 1 12 0c0 4 0 7 3 10z" fill="#e5ad4f" stroke="#24483f" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 29q3 4 6 0M20 8v2" fill="none" stroke="#24483f" stroke-width="2" stroke-linecap="round"/><path d="M9 14l-2 3m24-3 2 3" stroke="#d69a45" stroke-width="1.6" stroke-linecap="round"/></svg> Lembrete diário</button>
     </div>
   </section>
 <section id="difficulty" class="hidden">
@@ -674,10 +708,12 @@ button {
     <p>Você concluiu os cinco desafios de hoje.</p>
     <div class="score" id="finalScore">0/50</div>
     <p id="finalMessage"></p>
+    <p id="rankingSubmitStatus" role="status"></p>
     <div id="achievementNotice" aria-live="polite"></div>
     <div id="finishStreak" class="streak-celebration" aria-live="polite"></div>
     <div class="actions">
       <button class="primary" onclick="shareChallenge()"><span id="shareIcon"></span> Compartilhar desafio</button>
+      <button class="secondary" onclick="openRanking()"><svg class="d365-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6H4v5c0 5 3 7 8 7M23 6h5v5c0 5-3 7-8 7" fill="none" stroke="#d69a45" stroke-width="3" stroke-linecap="round"/><path d="M9 4h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#eab451"/><path d="M16 20v5m-6 3h12" stroke="#b77b2b" stroke-width="3" stroke-linecap="round"/><path d="m16 7 1.4 2.8 3.1.5-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.5z" fill="#fff4d5"/></svg> Ver ranking</button>
       <button class="primary" onclick="restartGame()">Jogar novamente</button>
       <button class="secondary" onclick="backToWelcome()">Voltar ao início</button>
     </div>
@@ -1215,34 +1251,22 @@ function selectDifficulty(nivel){
 }
 
 // Histórico separado por perfil e nível: cada pergunta aparece uma vez por ciclo.
+// Uma pergunta por categoria e nível, igual para todos no dia UTC.
 function sortearPerguntas() {
  const categorias = [
-  '🧠 Raciocínio e lógica',
-  '🌎 Conhecimentos gerais',
-  '👀 Memória e atenção',
-  '❤️ Inteligência emocional',
-  '💰 Educação financeira'
+  '🧠 Raciocínio e lógica', '🌎 Conhecimentos gerais',
+  '👀 Memória e atenção', '❤️ Inteligência emocional', '💰 Educação financeira'
  ];
- const perfil = getProfile();
- const chave = 'desafio365HistoricoPerguntas:' + (perfil ? perfil.id : 'visitante');
- let historico = {};
- try { historico = JSON.parse(localStorage.getItem(chave) || '{}') || {}; } catch(e) {}
- rodadaAtual = categorias.map(categoria => {
-  const grupo = dificuldadeAtual + '|' + categoria;
-  const opcoes = questions.map((q, i) => ({q, i})).filter(item =>
-   item.q.category === categoria && item.q.difficulty === dificuldadeAtual);
-  if (!opcoes.length) throw new Error('Não há perguntas para a categoria selecionada: ' + categoria);
-  let usadas = Array.isArray(historico[grupo]) ? historico[grupo] : [];
-  let disponiveis = opcoes.filter(item => !usadas.includes(item.i));
-  if (!disponiveis.length) { usadas = []; disponiveis = opcoes; }
-  const escolhida = disponiveis[Math.floor(Math.random() * disponiveis.length)];
-  historico[grupo] = [...usadas, escolhida.i];
-  return escolhida.q;
+ const dayNumber = Math.floor(Date.now()/86400000);
+ return categorias.map(categoria => {
+  const opcoes = questions.map((q,i)=>({q,i})).filter(item =>
+    item.q.category === categoria && item.q.difficulty === dificuldadeAtual);
+  if(!opcoes.length) throw new Error('Não há perguntas para a categoria selecionada: '+categoria);
+  return opcoes[dayNumber % opcoes.length].q;
  });
- try { localStorage.setItem(chave, JSON.stringify(historico)); } catch(e) {}
 }
 
-function startGame(){sortearPerguntas();current=0;score=0;correctThisRound=0;roundSaved=false;hide('welcome');hide('difficulty');hide('profile');hide('finish');show('game');renderQuestion()}
+function startGame(){rankingRoundDay=new Date().toISOString().slice(0,10);sortearPerguntas();current=0;score=0;correctThisRound=0;roundSaved=false;hide('welcome');hide('difficulty');hide('profile');hide('finish');show('game');renderQuestion()}
 function backToWelcome(){hide('game');hide('difficulty');hide('finish');hide('profile');hide('profilePicker');show('welcome');updateProfileSummary()}
 function restartGame(){startGame()}
 function renderQuestion(){
@@ -1389,6 +1413,7 @@ function nextQuestion(){
    d365Icon('three','small')+` ${visibleStreak(streakProfile)} dia(s) seguido(s) · `+d365Icon('year','small')+` Recorde: ${bestStreak(streakProfile)} dia(s)`;
   const maxScore=pontosPorAcerto*5;
   document.getElementById('finalScore').textContent=`${score}/${maxScore}`;
+  submitRanking();
   document.getElementById('finalMessage').textContent=score===maxScore?'Incrível! A Olly está muito orgulhosa de você!':score>=maxScore*0.6?'Muito bem! Você aprendeu e avançou. Continue assim!':'Parabéns por concluir! Cada desafio é uma oportunidade de aprender.';
  }
 }
@@ -1504,5 +1529,146 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div id="achievementGrid" class="achievement-grid"></div>
 <button class="primary" type="button" onclick="document.getElementById('achievementDialog').close()">Fechar</button>
 </dialog>
+
+<dialog id="rankingDialog" class="achievement-dialog" aria-labelledby="rankingTitle">
+ <h2 id="rankingTitle"><svg class="d365-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6H4v5c0 5 3 7 8 7M23 6h5v5c0 5-3 7-8 7" fill="none" stroke="#d69a45" stroke-width="3" stroke-linecap="round"/><path d="M9 4h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#eab451"/><path d="M16 20v5m-6 3h12" stroke="#b77b2b" stroke-width="3" stroke-linecap="round"/><path d="m16 7 1.4 2.8 3.1.5-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.5z" fill="#fff4d5"/></svg> Ranking diário</h2>
+ <p>Resultados por nível, no dia UTC. Empates dividem a posição.</p>
+ <fieldset class="rank-levels"><legend>Escolha o nível</legend>
+ <div class="rank-options">
+ <button type="button" data-rank-level="facil" aria-pressed="false"><img src="assets/olly-facil.png" alt="" class="rank-olly">Fácil</button>
+ <button type="button" data-rank-level="medio" aria-pressed="false"><img src="assets/olly-medio.png" alt="" class="rank-olly">Médio</button>
+ <button type="button" data-rank-level="dificil" aria-pressed="false"><img src="assets/olly-dificil.png" alt="" class="rank-olly">Difícil</button>
+ </div>
+ <select id="rankingLevel" hidden onchange="loadRanking()"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select>
+ </fieldset>
+ <p id="rankingStatus" role="status"></p>
+ <ol id="rankingList" style="padding-left:1.5em"></ol>
+ <button class="primary" type="button" onclick="document.getElementById('rankingDialog').close()">Fechar</button>
+</dialog>
+<script>
+// Configure apenas a URL do projeto e a chave PÚBLICA (publishable ou anon).
+const D365_RANK_URL = '';
+const D365_RANK_PUBLIC_KEY = '';
+let rankingRoundDay = '';
+const rankingReady=()=>Boolean(D365_RANK_URL && D365_RANK_PUBLIC_KEY);
+const rankingToday=()=>new Date().toISOString().slice(0,10);
+function rankingPlayer(){
+ const profile=getProfile();
+ if(!profile) return null;
+ const key='desafio365RankingId:'+profile.id;
+ let id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID();localStorage.setItem(key,id);}
+ return id;
+}
+async function rankingRpc(name,args){
+ const res=await fetch(D365_RANK_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{
+  method:'POST',headers:{'apikey':D365_RANK_PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)
+ });
+ if(!res.ok) throw new Error('Ranking indisponível');
+ return res.json();
+}
+async function submitRanking(){
+ const status=document.getElementById('rankingSubmitStatus');
+ const profile=getProfile();
+ if(!status) return;
+ if(!rankingReady()){status.textContent='Ranking online ainda não conectado.';return;}
+ if(!profile){status.textContent='Crie um perfil para participar do ranking.';return;}
+ if(rankingRoundDay!==rankingToday()){status.textContent='O dia mudou durante a rodada. Jogue novamente para registrar.';return;}
+ try{
+  const inserted=await rankingRpc('d365_submit',{p_player:rankingPlayer(),p_nickname:profile.nickname,p_avatar:profile.avatar,p_level:dificuldadeAtual,p_score:score,p_day:rankingRoundDay});
+  status.textContent=inserted?'Pontuação registrada no ranking!':'Sua primeira pontuação deste nível já está registrada.';
+ }catch(e){status.textContent='Não foi possível registrar no ranking. Verifique a conexão.';}
+}
+function openRanking(){
+ document.getElementById('rankingLevel').value=dificuldadeAtual||'facil';
+ syncRankButtons();
+ document.getElementById('rankingDialog').showModal();
+ loadRanking();
+}
+function syncRankButtons(){
+ document.querySelectorAll('[data-rank-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rankLevel===document.getElementById('rankingLevel').value)));
+}
+document.querySelectorAll('[data-rank-level]').forEach(b=>b.addEventListener('click',()=>{
+ document.getElementById('rankingLevel').value=b.dataset.rankLevel; syncRankButtons(); loadRanking();
+}));
+let rankingRequest=0;
+async function loadRanking(){
+ const n=++rankingRequest, status=document.getElementById('rankingStatus'), list=document.getElementById('rankingList');
+ list.replaceChildren();
+ if(!rankingReady()){status.textContent='Ranking online ainda não conectado.';return;}
+ status.textContent='Carregando…';
+ try{
+  const rows=await rankingRpc('d365_leaderboard',{p_day:rankingToday(),p_level:document.getElementById('rankingLevel').value,p_player:rankingPlayer()});
+  if(n!==rankingRequest)return;
+  status.textContent=rows.length?'Classificação de hoje':'Ainda não há pontuações neste nível.';
+  const avatarFiles={raposa:'avatar-01-menina-laco-rosa.png',panda:'avatar-02-menino-verde.png',tigre:'avatar-03-menina-ruiva.png',menino:'avatar-04-menino-azul.png',fone:'avatar-05-menino-turquesa.png',coracao:'avatar-06-menina-oculos-roxos.png',leitor:'avatar-07-menino-loiro.png',bone:'avatar-08-menina-presilha-roxa.png'};
+  list.style.listStyle='none';list.style.padding='0';
+  rows.forEach(r=>{
+   const li=document.createElement('li');li.style.cssText='display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #d69a45';
+   if(avatarFiles[r.avatar]){const img=document.createElement('img');img.src='assets/'+avatarFiles[r.avatar];img.alt='';img.style.cssText='width:38px;height:38px;object-fit:contain';li.appendChild(img);}
+   const label=document.createElement('span');label.textContent=`${r.position}º · ${r.nickname} · ${r.score} pontos${r.is_me?' (você)':''}`;li.appendChild(label);list.appendChild(li);
+  });
+ }catch(e){if(n===rankingRequest)status.textContent='Não foi possível carregar o ranking.';}
+}
+</script>
+
+<!-- Lembrete diário: funciona enquanto a página estiver aberta -->
+<dialog id="reminderDialog" class="achievement-dialog" aria-labelledby="reminderTitle">
+  <h2 id="reminderTitle"><svg class="reminder-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8e8bd" stroke="#d69a45" stroke-width="1.5"/><path d="M11 26c3-3 3-6 3-10a6 6 0 0 1 12 0c0 4 0 7 3 10z" fill="#e5ad4f" stroke="#24483f" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 29q3 4 6 0M20 8v2" fill="none" stroke="#24483f" stroke-width="2" stroke-linecap="round"/><path d="M9 14l-2 3m24-3 2 3" stroke="#d69a45" stroke-width="1.6" stroke-linecap="round"/></svg> Lembrete diário</h2>
+  <p>A Olly pode lembrar você de jogar no horário escolhido enquanto esta página estiver aberta.</p>
+  <label><input type="checkbox" id="reminderEnabled"> Ativar lembrete</label>
+  <p><label for="reminderTime">Horário do lembrete</label><br>
+  <input type="time" id="reminderTime" value="18:00"></p>
+  <p id="reminderStatus" role="status"></p>
+  <button type="button" class="primary" id="saveReminder">Salvar lembrete</button>
+  <button type="button" class="secondary" onclick="document.getElementById('reminderDialog').close()">Fechar</button>
+</dialog>
+<dialog id="reminderAlert" class="achievement-dialog" aria-labelledby="reminderAlertTitle">
+  <h2 id="reminderAlertTitle"><svg class="reminder-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8e8bd" stroke="#d69a45" stroke-width="1.5"/><path d="M11 26c3-3 3-6 3-10a6 6 0 0 1 12 0c0 4 0 7 3 10z" fill="#e5ad4f" stroke="#24483f" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 29q3 4 6 0M20 8v2" fill="none" stroke="#24483f" stroke-width="2" stroke-linecap="round"/><path d="M9 14l-2 3m24-3 2 3" stroke="#d69a45" stroke-width="1.6" stroke-linecap="round"/></svg> Hora do desafio!</h2>
+  <p>Oi! A Olly está esperando por você. Que tal jogar o desafio de hoje? 🦉</p>
+  <button type="button" class="primary" onclick="document.getElementById('reminderAlert').close(); openDifficulty()">Começar desafio</button>
+  <button type="button" class="secondary" onclick="document.getElementById('reminderAlert').close()">Agora não</button>
+</dialog>
+<script>
+(function(){
+ const key='desafio365DailyReminder';
+ const el=id=>document.getElementById(id);
+ function read(){
+  try {return JSON.parse(localStorage.getItem(key)) || {enabled:false,time:'18:00',last:''};}
+  catch(e){return {enabled:false,time:'18:00',last:''};}
+ }
+ function write(v){localStorage.setItem(key,JSON.stringify(v));}
+ window.openReminder=function(){
+  const r=read();
+  el('reminderEnabled').checked=!!r.enabled;
+  el('reminderTime').value=r.time||'18:00';
+  el('reminderStatus').textContent='';
+  el('reminderDialog').showModal();
+ };
+ el('saveReminder').addEventListener('click',()=>{
+  const time=el('reminderTime').value;
+  if(!time){el('reminderStatus').textContent='Escolha um horário válido.';return;}
+  try{
+   const r=read();r.enabled=el('reminderEnabled').checked;r.time=time;
+   write(r);
+   el('reminderStatus').textContent=r.enabled?'Lembrete ativado para '+time+'.':'Lembrete desativado.';
+  }catch(e){el('reminderStatus').textContent='Não foi possível salvar neste navegador.';}
+ });
+ function check(){
+  const r=read();if(!r.enabled || !r.time)return;
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const day=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const time=pad(d.getHours())+':'+pad(d.getMinutes());
+  // Não dispara atrasado ao abrir o jogo depois do horário.
+  if(time!==r.time || r.last===day)return;
+  if(document.hidden)return;
+  try{r.last=day;write(r);}catch(e){return;}
+  if(!el('reminderAlert').open && !el('reminderDialog').open)el('reminderAlert').showModal();
+ }
+ setInterval(check,15000);
+ document.addEventListener('visibilitychange',check);
+})();
+</script>
+
 </body>
 </html>
