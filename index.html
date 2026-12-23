@@ -593,7 +593,7 @@ button {
 #welcome .home-actions>.primary{width:100%;min-height:46px}
 #welcome .home-action-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 #welcome .home-action-row button{width:100%;min-width:0;min-height:46px;padding:8px 6px;font-size:14px;white-space:nowrap}
-#welcome .profile-summary{display:flex;flex-direction:column;align-items:stretch;gap:9px;max-width:380px;padding:10px;margin:12px auto 14px}
+#welcome .profile-summary{display:flex;flex-direction:column;align-items:stretch;gap:9px;max-width:380px;padding:10px;margin:8px auto 12px}
 #welcome .profile-info-row{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;min-width:0;margin:0 auto}
 #welcome .profile-info-row .avatar-art{align-self:center;display:block;flex:0 0 58px;line-height:0;position:relative;top:0;margin:0}
 #welcome .profile-details{display:flex;flex-direction:column;text-align:left;min-width:0}
@@ -610,6 +610,13 @@ button {
  #welcome .profile-button-row{gap:7px}
  #welcome .profile-button-row .profile-switch{font-size:12px;height:42px}
 }
+/* Hierarquia visual da tela inicial: Olly, chamada, perfil e ações. */
+#welcome .mascot{margin:10px auto 4px}
+#welcome h1{margin:10px 0 8px}
+#welcome h2{margin:8px 0 4px}
+#welcome>p:not(.tagline){margin:0 auto 8px;max-width:520px}
+#welcome .profile-summary{margin-top:8px}
+.calendar-button-icon{display:inline-flex;width:15px;height:15px;vertical-align:-3px;margin-right:4px;flex:0 0 15px}.calendar-button-icon svg{width:100%;height:100%;display:block}
 </style>
 
 </head>
@@ -633,10 +640,9 @@ button {
     <img class="game-logo" src="logo-desafio365.png" alt="Logotipo Desafio 365">
     <img class="mascot" src="olly.png" alt="Olly, a corujinha professora do Desafio 365" onerror="this.style.display='none'">
     <h1>Olá! Eu sou a Olly!</h1>
-    <p class="tagline">Sua mente é capaz de coisas incríveis!</p>
-    <div id="profileSummary" class="profile-summary hidden"></div>
     <h2>Preparado para o desafio de hoje?</h2>
-<p>São 5 perguntas para testar seus conhecimentos e aprender algo novo!</p>
+    <p>São 5 perguntas para testar seus conhecimentos e aprender algo novo!</p>
+    <div id="profileSummary" class="profile-summary hidden"></div>
     <div class="actions home-actions">
       <button class="primary" onclick="openDifficulty()">Começar desafio</button>
       <div class="home-action-row">
@@ -1210,7 +1216,7 @@ function updateProfileSummary(){
  const rowOne=document.createElement('div');rowOne.className='profile-button-row';
  const rowTwo=document.createElement('div');rowTwo.className='profile-button-row';
  if(p){
-  const calendarBtn=document.createElement('button');calendarBtn.type='button';calendarBtn.className='profile-switch';calendarBtn.textContent='Ver calendário';calendarBtn.onclick=openCalendar;
+  const calendarBtn=document.createElement('button');calendarBtn.type='button';calendarBtn.className='profile-switch';calendarBtn.innerHTML='<span class="calendar-button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="3" fill="#fff8e9" stroke="#b77b2b" stroke-width="1.7"/><path d="M7.5 3.5v4M16.5 3.5v4M4 9h16" stroke="#24483f" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="12" width="4" height="4" rx="1" fill="#d69a45"/><path d="m13.5 14 1.5 1.5 3-3" stroke="#315e52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Ver calendário';calendarBtn.onclick=openCalendar;
   const achievementsBtn=document.createElement('button');achievementsBtn.type='button';achievementsBtn.className='profile-switch';achievementsBtn.innerHTML=d365Icon('first','small')+' Conquistas';achievementsBtn.onclick=openAchievements;
   rowTwo.append(calendarBtn,achievementsBtn);
  }
