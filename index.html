@@ -586,6 +586,32 @@ button {
 <style>
 .rank-levels{border:0;padding:0;margin:12px 0;min-width:0}.rank-levels legend{font-weight:700;color:#24483f;margin-bottom:8px}.rank-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rank-options button{font:inherit;font-weight:700;color:#24483f;background:#f5f2e9;border:2px solid #d69a45;border-radius:12px;padding:7px 3px;cursor:pointer;min-width:0;line-height:1.2}.rank-options button .rank-olly{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 3px}.rank-options button[aria-pressed=true]{background:#24483f;color:#fff;box-shadow:inset 0 0 0 1px #f1c66e}.rank-options button:focus-visible{outline:3px solid #d69a45;outline-offset:2px}
 </style>
+
+<style>
+/* Organização compacta da tela inicial */
+#welcome .home-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+#welcome .home-actions>.primary{width:100%;min-height:46px}
+#welcome .home-action-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+#welcome .home-action-row button{width:100%;min-width:0;min-height:46px;padding:8px 6px;font-size:14px;white-space:nowrap}
+#welcome .profile-summary{display:flex;flex-direction:column;align-items:stretch;gap:9px;max-width:380px;padding:10px;margin:12px auto 14px}
+#welcome .profile-info-row{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;min-width:0;margin:0 auto}
+#welcome .profile-info-row .avatar-art{align-self:center;display:block;flex:0 0 58px;line-height:0;position:relative;top:0;margin:0}
+#welcome .profile-details{display:flex;flex-direction:column;text-align:left;min-width:0}
+#welcome .profile-details small{font-size:11px;line-height:1.35}
+#welcome .profile-button-rows{display:flex;flex-direction:column;gap:8px;width:100%}
+#welcome .profile-button-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#welcome .profile-button-row .profile-switch{width:100%;min-width:0;height:42px;padding:5px 4px;font-size:13px;white-space:nowrap}
+#welcome .profile-summary .profile-switch:hover{transform:translateY(-1px)}
+@media(max-width:480px){
+ #welcome .home-actions{gap:9px;margin-top:15px}
+ #welcome .home-action-row{gap:8px}
+ #welcome .home-action-row button{font-size:13px;padding:7px 3px}
+ #welcome .profile-summary{max-width:100%;padding:9px 8px}
+ #welcome .profile-button-row{gap:7px}
+ #welcome .profile-button-row .profile-switch{font-size:12px;height:42px}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
@@ -611,11 +637,12 @@ button {
     <div id="profileSummary" class="profile-summary hidden"></div>
     <h2>Preparado para o desafio de hoje?</h2>
 <p>São 5 perguntas para testar seus conhecimentos e aprender algo novo!</p>
-    <div class="actions">
+    <div class="actions home-actions">
       <button class="primary" onclick="openDifficulty()">Começar desafio</button>
-      <button class="secondary" onclick="openProfile()">Personalizar perfil</button>
-      <button class="secondary" onclick="openRanking()"><svg class="d365-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6H4v5c0 5 3 7 8 7M23 6h5v5c0 5-3 7-8 7" fill="none" stroke="#d69a45" stroke-width="3" stroke-linecap="round"/><path d="M9 4h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#eab451"/><path d="M16 20v5m-6 3h12" stroke="#b77b2b" stroke-width="3" stroke-linecap="round"/><path d="m16 7 1.4 2.8 3.1.5-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.5z" fill="#fff4d5"/></svg> Ranking diário</button>
-      <button class="secondary" type="button" onclick="openReminder()"><svg class="reminder-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8e8bd" stroke="#d69a45" stroke-width="1.5"/><path d="M11 26c3-3 3-6 3-10a6 6 0 0 1 12 0c0 4 0 7 3 10z" fill="#e5ad4f" stroke="#24483f" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 29q3 4 6 0M20 8v2" fill="none" stroke="#24483f" stroke-width="2" stroke-linecap="round"/><path d="M9 14l-2 3m24-3 2 3" stroke="#d69a45" stroke-width="1.6" stroke-linecap="round"/></svg> Lembrete diário</button>
+      <div class="home-action-row">
+        <button class="secondary" type="button" onclick="openReminder()"><svg class="reminder-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8e8bd" stroke="#d69a45" stroke-width="1.5"/><path d="M11 26c3-3 3-6 3-10a6 6 0 0 1 12 0c0 4 0 7 3 10z" fill="#e5ad4f" stroke="#24483f" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 29q3 4 6 0M20 8v2" fill="none" stroke="#24483f" stroke-width="2" stroke-linecap="round"/><path d="M9 14l-2 3m24-3 2 3" stroke="#d69a45" stroke-width="1.6" stroke-linecap="round"/></svg> Lembrete</button>
+        <button class="secondary" onclick="openRanking()"><svg class="d365-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6H4v5c0 5 3 7 8 7M23 6h5v5c0 5-3 7-8 7" fill="none" stroke="#d69a45" stroke-width="3" stroke-linecap="round"/><path d="M9 4h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#eab451"/><path d="M16 20v5m-6 3h12" stroke="#b77b2b" stroke-width="3" stroke-linecap="round"/><path d="m16 7 1.4 2.8 3.1.5-2.2 2.2.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.2 3.1-.5z" fill="#fff4d5"/></svg> Ranking diário</button>
+      </div>
     </div>
   </section>
 <section id="difficulty" class="hidden">
@@ -1168,20 +1195,31 @@ function closeCalendar(){
 function updateProfileSummary(){
  const p=getProfile(),box=document.getElementById('profileSummary');
  const avatars={raposa:'avatar-01-menina-laco-rosa.png',panda:'avatar-02-menino-verde.png',tigre:'avatar-03-menina-ruiva.png',menino:'avatar-04-menino-azul.png',fone:'avatar-05-menino-turquesa.png',coracao:'avatar-06-menina-oculos-roxos.png',leitor:'avatar-07-menino-loiro.png',bone:'avatar-08-menina-presilha-roxa.png'};
- if(!p){hide('profileSummary');return}
  box.innerHTML='';
- const art=document.createElement('span');art.className='avatar-art';art.style.width='58px';art.style.height='58px';art.style.borderRadius='14px';art.style.border='2px solid #d69a45';art.style.boxShadow='0 3px 8px #24483f25';art.style.backgroundImage=`url(assets/${avatars[p.avatar]||avatars.raposa})`;art.style.backgroundSize='contain';art.style.backgroundRepeat='no-repeat';art.style.backgroundPosition='center';
- const details=document.createElement('span');details.style.display='flex';details.style.flexDirection='column';details.style.textAlign='left';
- const label=document.createElement('strong');label.textContent=p.nickname||'Jogador';label.style.fontSize='18px';
- const stats=document.createElement('small');stats.textContent=`${p.totalPoints||0} pontos · ${p.gamesPlayed||0} partidas · ${p.correctAnswers||0} acertos`;
- const dayStats=document.createElement('small');dayStats.className='day-progress';dayStats.innerHTML=`<span class="day-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="3" fill="#fff8e9" stroke="#b77b2b" stroke-width="1.7"/><path d="M7.5 3.5v4M16.5 3.5v4M4 9h16" stroke="#24483f" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="12" width="4" height="4" rx="1" fill="#d69a45"/><path d="m13.5 14 1.5 1.5 3-3" stroke="#315e52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${Math.min(p.daysCompleted||0,365)}/365 dias</span><span class="day-separator"></span><span class="day-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.1 2.8c.6 3.1-1.1 4.3-2.5 6.1-1.1 1.4-1.5 2.7-.8 4.1.2-1.2 1-2 2-2.8-.1 2.3 2.8 3.3 2.8 6.1 0 1.8-1.2 3.1-3 3.1-2.3 0-3.8-1.7-3.8-4.1 0-1.7.7-3 1.7-4.3C6.4 12.2 5 14.5 5 17c0 3.1 2.5 5.2 6.7 5.2 4.3 0 7.3-2.8 7.3-6.9 0-4.4-3.2-7.3-5.9-12.5Z" fill="#f2a33a" stroke="#b96b24" stroke-width="1.1" stroke-linejoin="round"/><path d="M12.2 13.2c.3 1.4 1.8 2.1 1.8 3.9 0 1.2-.8 2.1-2 2.1s-2-.9-2-2.1c0-1.3.8-2.3 2.2-3.9Z" fill="#fff0b5"/></svg></span><span>${visibleStreak(p)} seguidos</span>`;
- const record=document.createElement('small');record.innerHTML=d365Icon('year','tiny')+` Recorde: ${bestStreak(p)} dias`;
- details.append(label,stats,dayStats,record);
- const calendarBtn=document.createElement('button');calendarBtn.type='button';calendarBtn.className='profile-switch calendar-open';calendarBtn.textContent='Ver calendário';calendarBtn.onclick=openCalendar;
+ if(p){
+  const info=document.createElement('div');info.className='profile-info-row';
+  const art=document.createElement('span');art.className='avatar-art';art.style.width='58px';art.style.height='58px';art.style.borderRadius='14px';art.style.border='2px solid #d69a45';art.style.boxShadow='0 3px 8px #24483f25';art.style.backgroundImage=`url(assets/${avatars[p.avatar]||avatars.raposa})`;art.style.backgroundSize='contain';art.style.backgroundRepeat='no-repeat';art.style.backgroundPosition='center';
+  const details=document.createElement('span');details.className='profile-details';
+  const label=document.createElement('strong');label.textContent=p.nickname||'Jogador';label.style.fontSize='18px';
+  const stats=document.createElement('small');stats.textContent=`${p.totalPoints||0} pontos · ${p.gamesPlayed||0} partidas · ${p.correctAnswers||0} acertos`;
+  const dayStats=document.createElement('small');dayStats.className='day-progress';dayStats.innerHTML=`<span class="day-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="3" fill="#fff8e9" stroke="#b77b2b" stroke-width="1.7"/><path d="M7.5 3.5v4M16.5 3.5v4M4 9h16" stroke="#24483f" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="12" width="4" height="4" rx="1" fill="#d69a45"/><path d="m13.5 14 1.5 1.5 3-3" stroke="#315e52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${Math.min(p.daysCompleted||0,365)}/365 dias</span><span class="day-separator"></span><span class="day-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.1 2.8c.6 3.1-1.1 4.3-2.5 6.1-1.1 1.4-1.5 2.7-.8 4.1.2-1.2 1-2 2-2.8-.1 2.3 2.8 3.3 2.8 6.1 0 1.8-1.2 3.1-3 3.1-2.3 0-3.8-1.7-3.8-4.1 0-1.7.7-3 1.7-4.3C6.4 12.2 5 14.5 5 17c0 3.1 2.5 5.2 6.7 5.2 4.3 0 7.3-2.8 7.3-6.9 0-4.4-3.2-7.3-5.9-12.5Z" fill="#f2a33a" stroke="#b96b24" stroke-width="1.1" stroke-linejoin="round"/><path d="M12.2 13.2c.3 1.4 1.8 2.1 1.8 3.9 0 1.2-.8 2.1-2 2.1s-2-.9-2-2.1c0-1.3.8-2.3 2.2-3.9Z" fill="#fff0b5"/></svg></span><span>${visibleStreak(p)} seguidos</span>`;
+  const record=document.createElement('small');record.innerHTML=d365Icon('year','tiny')+` Recorde: ${bestStreak(p)} dias`;
+  details.append(label,stats,dayStats,record);info.append(art,details);box.appendChild(info);
+ }
+ const rows=document.createElement('div');rows.className='profile-button-rows';
+ const rowOne=document.createElement('div');rowOne.className='profile-button-row';
+ const rowTwo=document.createElement('div');rowTwo.className='profile-button-row';
+ if(p){
+  const calendarBtn=document.createElement('button');calendarBtn.type='button';calendarBtn.className='profile-switch';calendarBtn.textContent='Ver calendário';calendarBtn.onclick=openCalendar;
+  const achievementsBtn=document.createElement('button');achievementsBtn.type='button';achievementsBtn.className='profile-switch';achievementsBtn.innerHTML=d365Icon('first','small')+' Conquistas';achievementsBtn.onclick=openAchievements;
+  rowTwo.append(calendarBtn,achievementsBtn);
+ }
+ const personalize=document.createElement('button');personalize.type='button';personalize.className='profile-switch';personalize.textContent='Personalizar perfil';personalize.onclick=openProfile;
  const change=document.createElement('button');change.type='button';change.className='profile-switch';change.textContent='Trocar perfil';change.onclick=openProfilePicker;
- const achievementsBtn=document.createElement('button');achievementsBtn.type='button';achievementsBtn.className='profile-switch';achievementsBtn.innerHTML=d365Icon('first','small')+' Conquistas';achievementsBtn.onclick=openAchievements;
- box.append(art,details,calendarBtn,achievementsBtn,change);show('profileSummary');
+ if(p){rowOne.append(personalize,change)}else{rowOne.append(personalize);change.classList.add('hidden')}
+ if(p){rows.append(rowOne,rowTwo)}else{rows.append(rowOne)};box.appendChild(rows);show('profileSummary');
 }
+
 function openProfilePicker(){
  const profiles=readProfiles(),list=document.getElementById('profileList');list.innerHTML='';
  const avatars={raposa:'avatar-01-menina-laco-rosa.png',panda:'avatar-02-menino-verde.png',tigre:'avatar-03-menina-ruiva.png',menino:'avatar-04-menino-azul.png',fone:'avatar-05-menino-turquesa.png',coracao:'avatar-06-menina-oculos-roxos.png',leitor:'avatar-07-menino-loiro.png',bone:'avatar-08-menina-presilha-roxa.png'};
