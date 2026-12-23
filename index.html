@@ -1266,7 +1266,7 @@ function sortearPerguntas() {
  });
 }
 
-function startGame(){rankingRoundDay=new Date().toISOString().slice(0,10);sortearPerguntas();current=0;score=0;correctThisRound=0;roundSaved=false;hide('welcome');hide('difficulty');hide('profile');hide('finish');show('game');renderQuestion()}
+function startGame(){rankingRoundDay=new Date().toISOString().slice(0,10);rodadaAtual=sortearPerguntas();current=0;score=0;correctThisRound=0;roundSaved=false;hide('welcome');hide('difficulty');hide('profile');hide('finish');show('game');renderQuestion()}
 function backToWelcome(){hide('game');hide('difficulty');hide('finish');hide('profile');hide('profilePicker');show('welcome');updateProfileSummary()}
 function restartGame(){startGame()}
 function renderQuestion(){
