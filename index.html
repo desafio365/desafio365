@@ -2821,34 +2821,35 @@ if (!p) {
             journeyStartDate: localDateKey()
           };
 
-          // Transfere o progresso do visitante somente para o primeiro perfil criado.
-          if (profiles.length === 0) {
-            let guest = {};
-            try {
-              guest = JSON.parse(localStorage.getItem('desafio365GuestStats') || '{}') || {};
-            } catch (e) {
-              guest = {};
-            }
+          // Transfere o progresso do visitante para o perfil novo que está sendo criado,
+          // mesmo quando já existem outros perfis salvos neste navegador.
+          let guest = {};
+          try {
+            guest = JSON.parse(localStorage.getItem('desafio365GuestStats') || '{}') || {};
+          } catch (e) {
+            guest = {};
+          }
 
-            profile.totalPoints = Number(guest.totalPoints) || 0;
-            profile.gamesPlayed = Number(guest.gamesPlayed) || 0;
-            profile.correctAnswers = Number(guest.correctAnswers) || 0;
-            profile.completedDays = Array.isArray(guest.completedDays) ? guest.completedDays : [];
-            profile.daysCompleted = Math.max(Number(guest.daysCompleted) || 0, profile.completedDays.length);
-            profile.currentStreak = Number(guest.currentStreak) || 0;
-            profile.bestStreak = Number(guest.bestStreak) || 0;
-            profile.lastCompletedDate = guest.lastCompletedDate || '';
-            profile.achievements = Array.isArray(guest.achievements) ? guest.achievements : [];
+          profile.totalPoints = Number(guest.totalPoints) || 0;
+          profile.gamesPlayed = Number(guest.gamesPlayed) || 0;
+          profile.correctAnswers = Number(guest.correctAnswers) || 0;
+          profile.completedDays = Array.isArray(guest.completedDays) ? guest.completedDays : [];
+          profile.daysCompleted = Math.max(Number(guest.daysCompleted) || 0, profile.completedDays.length);
+          profile.currentStreak = Number(guest.currentStreak) || 0;
+          profile.bestStreak = Number(guest.bestStreak) || 0;
+          profile.lastCompletedDate = guest.lastCompletedDate || '';
+          profile.achievements = Array.isArray(guest.achievements) ? guest.achievements : [];
 
-            if (guest.journeyStartDate) {
-              profile.journeyStartDate = guest.journeyStartDate;
-            }
+          if (guest.journeyStartDate) {
+            profile.journeyStartDate = guest.journeyStartDate;
           }
 
           profiles.push(profile);
         }
         localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
         localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
+        // Limpa os dados do visitante somente depois que a transferência foi salva.
+        if (!editingProfileId) localStorage.removeItem('desafio365GuestStats');
         localStorage.removeItem('desafio365Profile');
       } catch (e) { alert('Não foi possível salvar neste navegador. Você ainda pode continuar como visitante.'); return false }
       updateProfileSummary(); return true;
